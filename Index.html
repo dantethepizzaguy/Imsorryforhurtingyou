@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vanshika — brighter days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#a9c9e8;
+    --sky-mid:#ffc39e;
+    --sky-low:#ff9d7a;
+    --sun:#ffd166;
+    --sun-core:#ffe8a3;
+    --hill:#3d3350;
+    --hill-2:#544766;
+    --paper:#fff8ee;
+    --ink:#4a3428;
+    --ink-soft:#8a6a56;
+    --coral:#ff7d6b;
+    --leaf:#7bb686;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%);
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- sunrise scene ---------- */
+  .horizon{
+    position:fixed; left:0; right:0; bottom:0; height:38vh;
+    overflow:hidden; z-index:0; pointer-events:none;
+  }
+  .sun{
+    position:absolute;
+    left:50%; bottom:-40px;
+    width:160px; height:160px;
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, var(--sun-core), var(--sun) 70%);
+    box-shadow:0 0 90px 30px rgba(255,209,102,0.55);
+    transform:translateX(-50%) translateY(30px);
+    animation:rise 3.2s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes rise{
+    to{ transform:translateX(-50%) translateY(-70px); }
+  }
+  .hill{
+    position:absolute; bottom:-10px; left:0; width:100%;
+    fill:var(--hill);
+  }
+  .hill.back{ fill:var(--hill-2); opacity:0.85; }
+
+  .birds{ position:absolute; top:12%; left:0; width:100%; height:60px; z-index:1; }
+  .bird{
+    position:absolute;
+    font-size:14px;
+    opacity:0.55;
+    color:var(--hill);
+    animation:fly linear infinite;
+  }
+  @keyframes fly{
+    from{ transform:translateX(-10vw); }
+    to{ transform:translateX(110vw); }
+  }
+
+  .petals{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .petal{
+    position:absolute; top:-5vh;
+    width:9px; height:9px;
+    border-radius:50% 0 50% 50%;
+    background:var(--coral);
+    opacity:0.75;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    from{ transform:translateY(0) rotate(0deg); }
+    to{ transform:translateY(110vh) rotate(360deg); }
+  }
+
+  .stage{
+    position:relative; z-index:2;
+    max-width:560px; margin:0 auto;
+    display:flex; flex-direction:column; align-items:center;
+    min-height:80vh; justify-content:center;
+    padding:36px 18px 40px;
+  }
+
+  /* ---------- envelope ---------- */
+  .envelope-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:20px;
+    cursor:pointer;
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .envelope-wrap.hidden{ opacity:0; transform:scale(0.9); pointer-events:none; position:absolute; }
+
+  .envelope{
+    position:relative;
+    width:min(78vw, 320px); height:min(52vw, 214px);
+    filter:drop-shadow(0 16px 34px rgba(80,40,30,0.28));
+  }
+  .env-body{ position:absolute; inset:0; background:linear-gradient(160deg, #fff2df, #ffdcb8); border-radius:8px; }
+  .env-shade-l, .env-shade-r{ position:absolute; top:0; width:50%; height:100%; background:linear-gradient(160deg, rgba(120,60,30,0.03), rgba(120,60,30,0.10)); }
+  .env-shade-l{ left:0; clip-path:polygon(0 0,100% 0,0 100%); }
+  .env-shade-r{ right:0; clip-path:polygon(100% 0,100% 100%,0 100%); }
+  .env-flap{
+    position:absolute; top:0; left:0; width:100%; height:60%;
+    background:linear-gradient(160deg, #ffe4c2, #ffd39c);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);
+    transform-origin:top center;
+    transition:transform 0.9s cubic-bezier(.6,-0.2,.3,1.3);
+    border-radius:8px 8px 0 0;
+    z-index:3;
+  }
+  .envelope.open .env-flap{ transform:rotateX(180deg); }
+
+  .seal{
+    position:absolute; top:50%; left:50%;
+    width:56px; height:56px;
+    transform:translate(-50%,-46%);
+    z-index:4;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.5s ease, opacity 0.5s ease;
+  }
+  .seal::before{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe08a, var(--coral) 85%);
+    box-shadow:0 4px 10px rgba(120,50,30,0.3);
+  }
+  .seal span{ position:relative; font-size:22px; z-index:1; }
+  .seal.cracked{ transform:translate(-50%,-46%) scale(1.2) rotate(14deg); opacity:0; }
+
+  .hint{ font-size:14px; letter-spacing:0.05em; color:#7a4a3a; opacity:0.8; animation:bob 2.4s ease-in-out infinite; text-align:center; }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+
+  /* ---------- letter ---------- */
+  .letter-wrap{
+    width:100%; display:flex; justify-content:center;
+    opacity:0; transform:translateY(40px) scale(0.96);
+    transition:opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(.2,.8,.2,1) 0.35s;
+  }
+  .letter-wrap.show{ opacity:1; transform:translateY(0) scale(1); }
+
+  .letter{
+    width:100%; max-width:520px;
+    background: radial-gradient(ellipse at top left, rgba(255,255,255,0.6), transparent 60%), var(--paper);
+    border-radius:6px;
+    box-shadow:0 26px 54px rgba(90,50,30,0.28);
+    padding:36px 28px 30px;
+    position:relative;
+  }
+  .letter::before{ content:""; position:absolute; inset:9px; border:1px solid rgba(74,52,40,0.12); border-radius:3px; pointer-events:none; }
+
+  .letter-heading{ font-family:'Fraunces', serif; font-style:italic; font-size:21px; color:var(--ink-soft); margin:0 0 16px; opacity:0; }
+
+  .letter-body{ font-family:'Caveat', cursive; font-size:25px; line-height:1.5; font-weight:600; }
+  .line{ display:block; opacity:0; transform:translateY(10px); margin-bottom:4px; }
+  .line.reveal{ animation:lineIn 0.7s ease forwards; }
+  @keyframes lineIn{ to{opacity:1; transform:translateY(0);} }
+
+  .letter-sign{ margin-top:20px; font-family:'Fraunces', serif; font-style:italic; font-size:18px; color:var(--ink-soft); opacity:0; }
+  .letter-sign.reveal{ animation:lineIn 0.8s ease forwards; }
+
+  /* ---------- cheer corner ---------- */
+  .cheer-section{
+    margin-top:40px;
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    opacity:0; transform:translateY(20px);
+    transition:opacity 1s ease, transform 1s ease;
+    width:100%;
+  }
+  .cheer-section.show{ opacity:1; transform:translateY(0); }
+
+  .cheer-title{ font-family:'Fraunces', serif; font-size:20px; font-style:italic; color:#5a3a2a; text-align:center; margin:0; }
+  .cheer-sub{ font-size:13px; color:#7a5540; text-align:center; margin:0; opacity:0.85; }
+
+  .cheer-button{
+    width:92px; height:92px; border-radius:50%; border:none; cursor:pointer;
+    background:radial-gradient(circle at 35% 30%, var(--sun-core), var(--sun) 80%);
+    box-shadow:0 8px 24px rgba(255,157,122,0.5);
+    font-size:34px;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.2s ease;
+  }
+  .cheer-button:active{ transform:scale(0.92); }
+  .cheer-button:hover{ transform:scale(1.05); }
+
+  .affirmation-card{
+    max-width:380px;
+    min-height:70px;
+    background:rgba(255,255,255,0.55);
+    border:1px solid rgba(255,255,255,0.7);
+    border-radius:14px;
+    padding:18px 22px;
+    text-align:center;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:17px;
+    color:#5a3a2a;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .affirmation-card.show{ opacity:1; transform:translateY(0); }
+
+  .confetti{ position:fixed; inset:0; pointer-events:none; z-index:5; }
+  .confetti-piece{
+    position:absolute; width:8px; height:12px; opacity:0.95;
+    animation:confettiFall 1.8s ease-in forwards;
+  }
+  @keyframes confettiFall{
+    0%{ transform:translateY(-10vh) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(100vh) rotate(540deg); opacity:0; }
+  }
+
+  .closing-note{
+    margin-top:8px;
+    font-family:'Fraunces', serif; font-style:italic; font-size:15px;
+    color:#7a4a34; text-align:center;
+  }
+
+  @media (max-width:420px){
+    .letter-body{font-size:22px;}
+    .letter{padding:28px 20px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="horizon">
+  <svg class="hill back" viewBox="0 0 400 120" preserveAspectRatio="none" style="width:100%;height:100%;position:absolute;bottom:0;">
+    <path d="M0,70 Q100,20 200,60 T400,50 L400,120 L0,120 Z"></path>
+  </svg>
+  <svg class="hill" viewBox="0 0 400 120" preserveAspectRatio="none" style="width:100%;height:100%;position:absolute;bottom:0;">
+    <path d="M0,90 Q120,40 220,80 T400,70 L400,120 L0,120 Z"></path>
+  </svg>
+  <div class="sun"></div>
+  <div class="birds" id="birds"></div>
+</div>
+
+<div class="stage">
+
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-shade-l"></div>
+      <div class="env-shade-r"></div>
+      <div class="seal" id="seal"><span>🌻</span></div>
+      <div class="env-flap"></div>
+    </div>
+    <div class="hint">tap the envelope — brighter days ahead</div>
+  </div>
+
+  <div class="letter-wrap" id="letterWrap">
+    <div class="letter">
+      <p class="letter-heading" id="letterHeading">For Vanshika,</p>
+      <div class="letter-body" id="letterBody"></div>
+      <p class="letter-sign" id="letterSign">— always cheering for you, me</p>
+    </div>
+  </div>
+
+  <div class="cheer-section" id="cheerSection">
+    <p class="cheer-title">the cheer corner</p>
+    <p class="cheer-sub">tap the sun for a little boost, as many times as you want</p>
+    <button class="cheer-button" id="cheerBtn" aria-label="Tap for encouragement">☀️</button>
+    <div class="affirmation-card" id="affirmationCard"></div>
+    <p class="closing-note">I'm right here, cheering loudest. 🤍</p>
+  </div>
+
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+  // petals
+  const petalContainer = document.getElementById('petals');
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = (Math.random()*100)+'vw';
+    p.style.animationDuration = (8+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*8)+'s';
+    p.style.background = Math.random()>0.5 ? 'var(--coral)' : 'var(--sun)';
+    petalContainer.appendChild(p);
+  }
+
+  // birds
+  const birdsContainer = document.getElementById('birds');
+  for(let i=0;i<3;i++){
+    const b = document.createElement('div');
+    b.className='bird';
+    b.textContent='v';
+    b.style.top = (Math.random()*40)+'px';
+    b.style.animationDuration = (18+Math.random()*10)+'s';
+    b.style.animationDelay = (Math.random()*10)+'s';
+    birdsContainer.appendChild(b);
+  }
+
+  // letter lines
+  const lines = [
+    "I am sorry vanshika, ik rn you're having sm harsh times, i am sorry.",
+    "I should've been serious from starting, my dumbass should js stop acting so childish.",
+    "and i promise i will stop acting so immature and childish and you'll never have to bear with my bullshit again.",
+    "I'm really really sorry i caused you sm trouble and it'll never happen again.",
+    "I'm genuinely sorry once again 😞",
+    "i just wanted to make you happy and be there for you.",
+    "i will be here always because you matter to me 🫠",
+    "pls i want you to listen to me please..",
+    "take a deep breathe please, don't cry. I'm with you."
+  ];
+  const letterBody = document.getElementById('letterBody');
+  lines.forEach(text=>{
+    const span = document.createElement('span');
+    span.className='line';
+    span.textContent = text;
+    letterBody.appendChild(span);
+  });
+
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const envelope = document.getElementById('envelope');
+  const seal = document.getElementById('seal');
+  const letterWrap = document.getElementById('letterWrap');
+  const letterHeading = document.getElementById('letterHeading');
+  const letterSign = document.getElementById('letterSign');
+  const cheerSection = document.getElementById('cheerSection');
+
+  let opened = false;
+  envelopeWrap.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    seal.classList.add('cracked');
+    setTimeout(()=>{ envelope.classList.add('open'); }, 250);
+
+    setTimeout(()=>{
+      envelopeWrap.classList.add('hidden');
+      letterWrap.classList.add('show');
+      letterHeading.style.animation = 'lineIn 0.8s ease forwards';
+
+      const lineEls = document.querySelectorAll('.line');
+      lineEls.forEach((el, i)=>{
+        setTimeout(()=>{ el.classList.add('reveal'); }, 450 + i*700);
+      });
+
+      const totalDelay = 450 + lineEls.length*700 + 400;
+      setTimeout(()=>{ letterSign.classList.add('reveal'); }, totalDelay);
+      setTimeout(()=>{ cheerSection.classList.add('show'); }, totalDelay + 900);
+    }, 950);
+  });
+
+  // affirmations + confetti
+  const affirmations = [
+    "You are so much stronger than this moment.",
+    "This heaviness won't last — brighter days are already on their way to you.",
+    "You deserve every good thing that's coming your way.",
+    "Healing isn't a race. You're doing better than you think.",
+    "The world is genuinely better with your smile in it.",
+    "Whatever today felt like, tomorrow gets to be softer.",
+    "You are allowed to rest. You are allowed to be okay again.",
+    "I'm cheering for you today, tomorrow, and always."
+  ];
+  let lastIndex = -1;
+  const affirmationCard = document.getElementById('affirmationCard');
+  const confettiContainer = document.getElementById('confetti');
+  const confettiColors = ['#ff7d6b','#ffd166','#7bb686','#a9c9e8','#ff9d7a'];
+
+  function fireConfetti(){
+    for(let i=0;i<28;i++){
+      const piece = document.createElement('div');
+      piece.className='confetti-piece';
+      piece.style.left = (Math.random()*100)+'vw';
+      piece.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+      piece.style.animationDelay = (Math.random()*0.3)+'s';
+      piece.style.animationDuration = (1.3+Math.random()*0.8)+'s';
+      piece.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+      confettiContainer.appendChild(piece);
+      setTimeout(()=>piece.remove(), 2400);
+    }
+  }
+
+  document.getElementById('cheerBtn').addEventListener('click', ()=>{
+    fireConfetti();
+    let idx = Math.floor(Math.random()*affirmations.length);
+    while(idx === lastIndex && affirmations.length > 1){
+      idx = Math.floor(Math.random()*affirmations.length);
+    }
+    lastIndex = idx;
+    affirmationCard.classList.remove('show');
+    setTimeout(()=>{
+      affirmationCard.textContent = affirmations[idx];
+      affirmationCard.classList.add('show');
+    }, 200);
+  });
+</script>
+
+</body>
+</html>
